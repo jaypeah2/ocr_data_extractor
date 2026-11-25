@@ -98,9 +98,15 @@ function App() {
     setUser(null);
   };
 
+  const isPdf = (file) => /\.pdf$/i.test(file.name);
+
   const handleFileUpload = async (event) => {
     const selectedFile = event.target.files[0];
-    if (!selectedFile || !selectedFile.type.includes('pdf') && !selectedFile.type.includes('png')) {
+    event.target.value = '';
+    if (!selectedFile) {
+      return;
+    }
+    if (!isPdf(selectedFile) && !/\.png$/i.test(selectedFile.name)) {
       setError('Please upload a PDF or PNG file');
       setFile(null);
       setFileUrl(null);
@@ -288,13 +294,13 @@ function App() {
                       </Box>
                       <Box sx={{ 
                         width: '100%',
-                        height: file.type.includes('pdf') ? '400px' : 'auto',
+                        height: isPdf(file) ? '400px' : 'auto',
                         border: '1px solid',
                         borderColor: 'divider',
                         borderRadius: 1,
                         overflow: 'hidden'
                       }}>
-                        {file.type.includes('pdf') ? (
+                        {isPdf(file) ? (
                           <iframe
                             src={fileUrl}
                             style={{
