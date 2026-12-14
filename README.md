@@ -4,7 +4,7 @@ A React application that provides a clean interface for uploading and processing
 
 ## Prerequisites
 
-- Node.js 18 or newer, with npm
+- Node.js 24 with npm to match CI
 
 ## Setup
 
@@ -40,7 +40,7 @@ exchanges the Google credential for an API token. Outside localhost the app uses
 Every push to `main` runs [the workflow](.github/workflows/deploy.yml), so treat it as a
 production deployment. It:
 
-1. Builds with Node 18 (`npm ci`, `npm run build`), injecting `VITE_GOOGLE_CLIENT_ID`.
+1. Builds with Node 24 (`npm ci`, `npm run build`), injecting `VITE_GOOGLE_CLIENT_ID`.
 2. Uses the Terraform state bucket `tf_state_<repository-name>` provisioned by global_infra.
 3. Runs Terraform in `terraform/` to manage the public site bucket, its backend bucket and
    the `ocr.simplejay.com` DNS record.
