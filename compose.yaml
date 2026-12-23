@@ -1,0 +1,22 @@
+services:
+  web:
+    image: node:24-slim
+    working_dir: /app
+    ports:
+      - "127.0.0.1:3001:5173"
+    volumes:
+      - .:/app
+      - dependencies:/app/node_modules
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        if ! sha256sum -c node_modules/.inputs >/dev/null 2>&1; then
+          npm ci --ignore-scripts --no-audit --no-fund
+          sha256sum package.json package-lock.json > node_modules/.inputs
+        fi
+        exec "$$@"
+      - --
+    command: [npm, run, dev, --, --host, 0.0.0.0, --port, "5173", --strictPort]
+volumes:
+  dependencies:

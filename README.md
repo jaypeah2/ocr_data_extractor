@@ -4,20 +4,15 @@ A React application that provides a clean interface for uploading and processing
 
 ## Prerequisites
 
-- Node.js 24 with npm to match CI
+- Docker Compose (Node 24, matching CI)
 
 ## Setup
 
-1. Install dependencies:
-```bash
-npm install
-```
+1. Copy `.env.example` to `.env` and set `VITE_GOOGLE_CLIENT_ID` to your Google OAuth client ID.
 
-2. Configure the environment: copy `.env.example` to `.env` and set `VITE_GOOGLE_CLIENT_ID` to your Google OAuth client ID.
-
-3. Start the development server:
+2. Start the development server with dependencies in a project volume.
 ```bash
-npm run dev
+docker compose up
 ```
 
 The application will be available at http://localhost:3001. Opening it through
